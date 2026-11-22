@@ -342,12 +342,23 @@ func (driver *KubeDriver) sessionInitTimeout() time.Duration {
 // driverSession is the state of a single FTP session: the authenticated user
 // and the storage implementation bound to the backend of that user.
 type driverSession struct {
-	user     *ftpv1.User
-	storage  storage.Storage
-	username string
-	clientIP string
-	start    time.Time
-	lastUsed time.Time
+	// OpenTelemetry spans for per-command tracking
+	//nolint:unused
+	otelUserSpan trace.Span // ftp.user command span
+	//nolint:unused
+	otelPassSpan trace.Span // ftp.pass command span
+	//nolint:unused
+	otelStorSpan trace.Span // ftp.stor command span
+	//nolint:unused
+	otelRetrievSpan trace.Span // ftp.retr command span
+	//nolint:unused
+	otelQuitSpan trace.Span // ftp.quit command span
+	user         *ftpv1.User
+	storage      storage.Storage
+	username     string
+	clientIP     string
+	start        time.Time
+	lastUsed     time.Time
 }
 
 // maxDriverSessions bounds the session registry. The FTP server limits the
